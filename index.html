@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Map it (Copy)</title>
+<meta name="claude:search" content="A clickable phone app demo of a travel social app where every profile is a map. Swipe cards to walk between photo pins, pull up a sheet to read posts, open a friend's map, search or filter by what to do, save spots and post a new one by dropping a pin. Shown in a phone frame on a computer and full screen on a phone. Like Instagram crossed with Google My Maps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<div id="intro"><h1>Map it</h1><p>Your profile is a map. Every post lives at the place it happened.</p></div>
+<div id="phone"><div id="app">
+  <div id="map" aria-label="Map of posts"></div>
+  <p id="loading">Drawing the map…</p>
+  <div id="status" aria-hidden="true"><b id="clock"></b><i></i><svg viewBox="0 0 66 14"><path d="M1 13V9h3v4zM6 13V7h3v6zM11 13V4h3v9zM16 13V1h3v12z"/><path d="M32 3.200c2.600 0 5 1 6.800 2.700l1.300-1.400A11.800 11.800 0 0 0 32 1.300c-3.100 0-6 1.200-8.100 3.200l1.300 1.400A9.900 9.900 0 0 1 32 3.200zm0 4.200c1.500 0 2.800.6 3.800 1.500l1.400-1.400a7.500 7.500 0 0 0-10.400 0l1.400 1.400c1-.9 2.300-1.500 3.800-1.500zM29.500 10.300 32 13l2.500-2.700a3.500 3.500 0 0 0-5 0z"/><path d="M47 1h14a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H47a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3zm0 1.200A1.800 1.800 0 0 0 45.200 4v6c0 1 .8 1.800 1.800 1.800h14c1 0 1.800-.8 1.800-1.800V4c0-1-.8-1.800-1.800-1.800zM46.500 3.500h11v7h-11z" fill-rule="evenodd"/></svg></div>
+  <div id="top">
+    <button id="back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <label id="search"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Where to, or what to do?" autocomplete="off" aria-label="Search places and posts"></label>
+  </div>
+  <div id="kinds" role="group" aria-label="Filter by what to do"></div>
+  <div id="aim" hidden><svg viewBox="0 0 48 60"><path d="M24 58S44 38 44 22A20 20 0 0 0 4 22c0 16 20 36 20 36z"/><circle cx="24" cy="22" r="7"/></svg></div>
+  <section id="sheet" class="peek" aria-label="Posts"><button id="grab" type="button" aria-label="Expand or shrink"><i></i></button><div id="body"></div></section>
+  <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+  <nav id="nav" aria-label="Main">
+    <button data-go="home" type="button"><svg viewBox="0 0 24 24"><path d="M3 6.500 9 4l6 2.500L21 4v13.500L15 20l-6-2.500L3 20zM9 4v13.500M15 6.500V20"/></svg>Map</button>
+    <button data-go="friends" type="button"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2.200.8 3.500 3 3.500 6"/></svg>Friends</button>
+    <button data-go="post" type="button" class="add" aria-label="Post a spot"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button data-go="saved" type="button"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>Saved</button>
+    <button data-go="map-micah" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>My map</button>
+  </nav>
+</div></div>
+<script src="maplibre-gl.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
